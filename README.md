@@ -1,29 +1,33 @@
-# LumaMerce Commerce Platform
+# LumaMerce Commerce Operations
 
-LumaMerce is a single-page, production-style commerce workspace with a custom navbar, original brand mark, responsive layout, and light/midnight themes.
-
-## Experience
-- Navbar-first navigation: Overview, Orders, Catalog, Customers, Insights
-- Custom LumaMerce wordmark and geometric brand mark
-- Revenue and monthly-goal visualization
-- Recent-order workflow with interactive status progression
-- Product search and inventory visibility
-- Action feedback and account/notification interactions
-- Responsive desktop, tablet and mobile layout
-- Light and Midnight visual themes
-
-## Data and licensing
-Only synthetic commerce records are included. No credentials, payment-card numbers, private customer records, secrets, or other sensitive information are collected or stored.
-
-The project is marked `UNLICENSED`. No Apache or GPL license file is included.
+A responsive e-commerce operations workspace with role-based access and practical product, order, customer and insight workflows.
 
 ## Run
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
-```bash
-npm run build
-```
+Open `http://localhost:3000`.
+
+## Test workspaces
+
+- Administrator — `admin@lumamerce.local` / `LumaAdmin24`
+- Store Manager — `manager@lumamerce.local` / `LumaManager24`
+- Sales Lead — `sales@lumamerce.local` / `LumaSales24`
+- Inventory Lead — `inventory@lumamerce.local` / `LumaInventory24`
+- Customer Support — `support@lumamerce.local` / `LumaSupport24`
+
+The selected workspace controls which navigation routes are available. The application shell is hidden until successful sign-in, and Sign out clears the session.
+
+## Main features
+
+- Product catalog with local product imagery, search, category filters, stock indicators, add/edit/detail flows
+- Order management with filters, order details, status progression and creation
+- Customer directory with profiles, segments and creation
+- Insights dashboard with performance metrics and CSV export
+- About and Features information on the sign-in page
+- Responsive layouts without overlapping dashboard panels
+- Light/dark theme
+- Git history included in the project archive
