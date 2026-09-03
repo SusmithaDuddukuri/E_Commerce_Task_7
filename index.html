@@ -1,16 +1,37 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="LumaMerce commerce operations platform"><title>LumaMerce — Commerce Platform</title><link rel="stylesheet" href="styles.css"></head>
-<body><div id="app">
-<header class="topbar"><button class="brand" data-route="Overview"><span class="logo-mark"><i></i><i></i><i></i></span><span>Luma<strong>Merce</strong></span></button><nav class="nav-tabs"><button data-route="Overview" class="active">Overview</button><button data-route="Orders">Orders</button><button data-route="Catalog">Catalog</button><button data-route="Customers">Customers</button><button data-route="Insights">Insights</button></nav><div class="top-actions"><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" placeholder="Search products or orders"><kbd>Ctrl K</kbd></label><button class="icon-btn" id="notifications" title="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button><button class="avatar top-avatar" id="account">SD</button></div></header>
-<main><section class="page-head"><div><span class="eyebrow"><b></b> STORE OPERATIONS</span><h1 id="title">Good afternoon, <em>Susmitha.</em></h1><p id="subtitle">A clear view of sales, products, customers and fulfillment.</p></div><div class="head-actions"><button class="btn secondary" id="export">Export report</button><button class="btn primary" id="add-product">+ Add product</button></div></section>
-<section id="view-overview" class="view">
-<div class="metric-grid"><article class="metric"><span>Revenue today</span><strong>$18,426</strong><small class="up">↗ 12.8%</small><small>vs. last week</small></article><article class="metric"><span>Orders today</span><strong>284</strong><small class="up">↗ 8.4%</small><small>vs. last week</small></article><article class="metric"><span>Active customers</span><strong>1,892</strong><small class="up">↗ 5.2%</small><small>vs. last week</small></article><article class="metric"><span>Conversion rate</span><strong>4.86%</strong><small class="up">↗ 0.7%</small><small>vs. last week</small></article></div>
-<div class="grid-main"><article class="card chart-card"><div class="card-head"><div><h2>Revenue performance</h2><p>Daily revenue for the last 30 days</p></div><button class="select-btn" id="range">Last 30 days ▾</button></div><div class="chart-wrap"><div class="y-axis"><span>$24k</span><span>$18k</span><span>$12k</span><span>$6k</span><span>$0</span></div><svg class="chart" viewBox="0 0 760 270" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".25"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0 220 C45 207 70 218 110 183 S170 201 210 160 S270 175 315 137 S365 151 410 116 S470 139 510 92 S565 124 610 77 S690 91 760 30 V270 H0Z"/><path class="line" d="M0 220 C45 207 70 218 110 183 S170 201 210 160 S270 175 315 137 S365 151 410 116 S470 139 510 92 S565 124 610 77 S690 91 760 30"/></svg></div><div class="x-axis"><span>Aug 5</span><span>Aug 12</span><span>Aug 19</span><span>Aug 26</span><span>Sep 3</span></div></article>
-<article class="card goal-card"><div class="card-head"><div><h2>Monthly goal</h2><p>September target</p></div><button class="icon-btn small" data-action="goal-options">•••</button></div><div class="donut"><div><strong>78%</strong><span>of target</span></div></div><div class="goal-stats"><div><strong>$142.8k</strong><span>Achieved</span></div><div><strong>$183k</strong><span>Target</span></div></div><button class="text-btn" data-route="Insights">View goal details →</button></article></div>
-<div class="grid-main lower"><article class="card"><div class="card-head"><div><h2>Recent orders</h2><p>Latest orders across the store</p></div><button class="text-btn" data-route="Orders">View all →</button></div><div class="table-scroll"><div class="order-table" id="recent-orders"></div></div></article><article class="card"><div class="card-head"><div><h2>Featured products</h2><p>Best performers this week</p></div><button class="text-btn" data-route="Catalog">View catalog →</button></div><div id="featured-products" class="mini-products"></div></article></div>
-<div class="feature-strip"><button data-route="Catalog"><span class="feature-icon">▣</span><div><strong>Product catalog</strong><small>Browse and manage every product</small></div><b>→</b></button><button data-route="Orders"><span class="feature-icon">⌁</span><div><strong>Fulfillment center</strong><small>Track packing, shipping and delivery</small></div><b>→</b></button><button data-route="Customers"><span class="feature-icon">♙</span><div><strong>Customer directory</strong><small>Understand repeat and new buyers</small></div><b>→</b></button></div>
-</section>
-<section id="workspace" class="view hidden"></section></main>
-<footer><span>© 2026 LumaMerce</span><span>All store systems operational</span><span>Updated just now</span></footer><button id="theme" class="theme">◐</button><div id="toast" class="toast"></div>
-<div id="modal" class="modal hidden"><div class="modal-card"><button id="modal-close" class="modal-close">×</button><h2 id="modal-title">Add product</h2><p id="modal-copy">Create a product in your catalog.</p><form id="product-form"><label>Product name<input id="p-name" required placeholder="Enter product name"></label><label>Category<select id="p-category"><option>Home</option><option>Apparel</option><option>Accessories</option><option>Living</option><option>Beauty</option></select></label><div class="two-inputs"><label>Price<input id="p-price" required type="number" min="1" placeholder="99"></label><label>Stock<input id="p-stock" required type="number" min="0" placeholder="25"></label></div><button class="btn primary" type="submit">Save product</button></form><div id="simple-actions" class="simple-actions hidden"><button class="btn primary" id="simple-confirm">Continue</button></div></div></div>
-<script src="app.js"></script></div></body></html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="LumaMerce commerce operations platform"><title>LumaMerce — Commerce Operations</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div id="login-screen" class="login-screen">
+  <div class="login-brand"><span class="logo-mark"><i></i><i></i><i></i></span><span>Luma<strong>Merce</strong></span></div>
+  <div class="login-panel">
+    <div class="login-copy"><span class="eyebrow"><b></b> COMMERCE OPERATIONS</span><h1>Run every part of your store from one workspace.</h1><p>Choose a workspace to continue. Each role opens its own dashboard, tools and permissions.</p></div>
+    <div class="role-grid" id="role-grid"></div>
+    <form id="login-form" class="login-form">
+      <div class="field"><label>Email</label><input id="login-email" type="email" autocomplete="username" required></div>
+      <div class="field"><label>Password</label><input id="login-password" type="password" autocomplete="current-password" required></div>
+      <button class="btn primary wide" type="submit">Sign in to workspace</button>
+      <p class="login-note">Use the role buttons above to load the correct workspace credentials.</p>
+    </form>
+  </div>
+</div>
+<div id="app-shell" class="app-shell hidden">
+<header class="topbar">
+  <button class="brand" data-route="Overview"><span class="logo-mark"><i></i><i></i><i></i></span><span>Luma<strong>Merce</strong></span></button>
+  <nav class="nav-tabs" id="nav-tabs"></nav>
+  <div class="top-actions">
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" placeholder="Search products, orders or customers"><kbd>Ctrl K</kbd></label>
+    <button class="icon-btn" id="notifications" title="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>
+    <button class="profile-chip" id="account"><span class="avatar top-avatar" id="avatar">AD</span><span><strong id="user-name">Admin</strong><small id="user-role">Administrator</small></span></button>
+  </div>
+</header>
+<main>
+  <section class="page-head"><div><span class="eyebrow"><b></b> <span id="role-label">STORE OPERATIONS</span></span><h1 id="title">Good afternoon.</h1><p id="subtitle">A clear view of your commerce workspace.</p></div><div class="head-actions" id="head-actions"></div></section>
+  <section id="view" class="view"></section>
+</main>
+<footer><span>© 2026 LumaMerce</span><span id="footer-status">All store systems operational</span><button id="logout" class="footer-btn">Sign out</button></footer>
+<button id="theme" class="theme" title="Switch theme">◐</button><div id="toast" class="toast"></div>
+<div id="modal" class="modal hidden"><div class="modal-card"><button id="modal-close" class="modal-close">×</button><h2 id="modal-title">Action</h2><p id="modal-copy"></p><form id="modal-form"></form></div></div>
+</div>
+<script src="app.js"></script>
+</body></html>
