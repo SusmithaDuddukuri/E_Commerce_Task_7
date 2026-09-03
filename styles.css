@@ -5,3 +5,4 @@
 .footer-links{display:flex;align-items:center;gap:12px}.order-shortcut{font-size:16px}@media(max-width:560px){.footer-links{width:100%;justify-content:flex-end}}
 
 .order-shortcut svg,.notification-button .bell{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.footer-links{white-space:nowrap}
+.label-hint{font-size:.72rem;font-weight:500;color:var(--muted);margin-left:4px}.muted-note{font-size:.78rem;color:var(--muted);margin-left:auto;margin-right:12px}
