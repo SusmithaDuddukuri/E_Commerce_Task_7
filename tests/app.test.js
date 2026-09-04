@@ -1,31 +1,44 @@
-import { describe, expect, it } from "vitest";
-import { roles } from "../src/data.js";
-import { incidentProgress, prioritizeAlerts, summarizeWorkspace } from "../src/domain/index.js";
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-describe("workspace", () => {
-  it("keeps the supported role list stable", () => {
-    expect(roles).toHaveLength(5);
-  });
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const appSource = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 
-  it("summarizes operational records", () => {
-    const result = summarizeWorkspace([
-      { status: "Healthy", score: 80 },
-      { status: "Attention", score: 40 },
-    ]);
-    expect(result).toEqual({ total: 2, healthy: 1, attention: 1, averageScore: 60 });
-  });
+function sectionAfter(source, marker, length = 12000) {
+  const start = source.indexOf(marker);
+  assert.notEqual(start, -1, `Expected marker ${marker} in app.js`);
+  return source.slice(start, start + length);
+}
 
-  it("prioritizes attention records ahead of stable records", () => {
-    const result = prioritizeAlerts([
-      { name: "Stable", status: "Healthy", score: 90 },
-      { name: "Urgent", status: "Attention", score: 50 },
-    ]);
-    expect(result[0].name).toBe("Urgent");
-  });
+test('customer orders start in Ordered status and progress sequentially', () => {
+  const orderSection = sectionAfter(appSource, 'function placeCustomerOrder');
+  assert.match(orderSection, /status:\s*['"]Ordered['"]/);
+  assert.match(orderSection, /const orderStatuses\s*=\s*\[['"]Ordered['"],\s*['"]Paid['"],\s*['"]Packing['"],\s*['"]Shipped['"],\s*['"]Delivered['"]\]/);
+});
 
-  it("maps incident states to useful workflow progress", () => {
-    expect(incidentProgress("Attention")).toBe(25);
-    expect(incidentProgress("Monitoring")).toBe(65);
-    expect(incidentProgress("Healthy")).toBe(100);
-  });
+test('customer order notifications target shared staff recipients', () => {
+  const orderSection = sectionAfter(appSource, 'function placeCustomerOrder');
+  assert.match(orderSection, /audience:\s*['"]staff['"]/);
+  assert.match(orderSection, /recipients:\s*\[['"]admin['"],\s*['"]manager['"]\]/);
+});
+
+test('notification read state is separate from order delivery state', () => {
+  assert.match(appSource, /Read status:\s*\$\{isNotificationRead\(n\)\?['"]Read['"]:['"]Unread['"]\}/);
+  assert.doesNotMatch(appSource, /<b>Delivery:<\/b>\s*\$\{isNotificationRead\(n\)\?/);
+});
+
+test('role permissions keep customer shopping separate from staff status updates', () => {
+  const rolesSection = sectionAfter(appSource, 'const roles=', 3500);
+  assert.match(rolesSection, /admin:[\s\S]*permissions:\[[^\]]*orderStatus/);
+  assert.match(rolesSection, /manager:[\s\S]*permissions:\[[^\]]*orderStatus/);
+  assert.match(rolesSection, /customer:[\s\S]*permissions:\[['"]shop['"]\]/);
+});
+
+test('staff notifications are not restricted to the customer audience', () => {
+  const notificationSection = sectionAfter(appSource, 'function visibleNotifications');
+  assert.match(notificationSection, /n\.audience\s*===\s*['"]staff['"]/);
+  assert.match(notificationSection, /currentRole\s*===\s*['"]admin['"]\s*\|\|\s*currentRole\s*===\s*['"]manager['"]/);
 });
