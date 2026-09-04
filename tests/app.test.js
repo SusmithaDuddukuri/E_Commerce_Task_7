@@ -22,8 +22,7 @@ test('customer orders start in Ordered status and progress sequentially', () => 
 
 test('customer order notifications target shared staff recipients', () => {
   const orderSection = sectionAfter(appSource, 'function placeCustomerOrder');
-  assert.match(orderSection, /audience:\s*['"]staff['"]/);
-  assert.match(orderSection, /recipients:\s*\[['"]admin['"],\s*['"]manager['"]\]/);
+  assert.match(orderSection, /audience:\[['"]admin['"],['"]manager['"]\]/);
 });
 
 test('notification read state is separate from order delivery state', () => {
