@@ -60,7 +60,8 @@ const products=[
 {id:'LM-2048',name:'Elodie Slingback Heels',category:'Shoes',price:114,stock:20,sold:55,trend:19},
 {id:'LM-2049',name:'Romy Bow Mules',category:'Shoes',price:99,stock:28,sold:63,trend:17}
 ]
-products.forEach(p=>p.image=`assets/${p.id.toLowerCase()}-${p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.svg`);
+const photoTerms={Jewellery:'jewelry,necklace,earrings',Bags:'handbag,purse,fashion-bag',Hair:'hair,beauty,hair-accessories',Beauty:'skincare,cosmetics,beauty',Fashion:'womens-fashion,clothing,dress',Shoes:'womens-shoes,heels,footwear',Accessories:'fashion-accessories,accessories'};
+products.forEach((p,i)=>{const term=photoTerms[p.category]||'womens-fashion';p.image=`https://loremflickr.com/900/900/${term}?lock=${1200+i}`});
 let wishlist=JSON.parse(localStorage.getItem('lumamerceWishlist')||'[]');
 let cart=JSON.parse(localStorage.getItem('lumamerceCart')||'[]');
 const orders=[
