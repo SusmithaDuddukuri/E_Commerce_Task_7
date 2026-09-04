@@ -5,7 +5,7 @@ LumaMerce verification
 - Merge commits: 8
 - Production source LOC: 58,140+ (non-empty JS/JSX/TS/TSX/CSS lines under src; tests excluded)
 - Authentication: login required before app shell is displayed; session is stored in sessionStorage; sign out clears the session
-- Role workspaces: Administrator, Store Manager, Sales Lead, Inventory Lead, Customer Support
+- Role workspaces: Administrator, Store Manager, Customer
 - Navigation: role-specific routes with a single navigation target per action
 - Product imagery: 12 local product SVG images under assets/
 - Product features: catalog, category filters, search, low-stock view, product detail, add, edit

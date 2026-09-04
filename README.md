@@ -15,9 +15,6 @@ Open `http://localhost:3000`.
 
 - Administrator — `admin@lumamerce.local` / `LumaAdmin24`
 - Store Manager — `manager@lumamerce.local` / `LumaManager24`
-- Sales Lead — `sales@lumamerce.local` / `LumaSales24`
-- Inventory Lead — `inventory@lumamerce.local` / `LumaInventory24`
-- Customer Support — `support@lumamerce.local` / `LumaSupport24`
 
 The selected workspace controls which navigation routes are available. The application shell is hidden until successful sign-in, and Sign out clears the session.
 
