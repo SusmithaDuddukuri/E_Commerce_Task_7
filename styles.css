@@ -61,3 +61,13 @@ body:not(.customer-mode) .cart-shortcut{display:none}
 .image-preview>div{padding-top:12px;display:grid;gap:4px}
 .image-preview small{color:var(--muted)}
 .wishlist-icon{z-index:2;position:relative}
+.notification-back{justify-self:start;margin-bottom:8px;min-height:36px}
+.notification-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:12px;position:relative;z-index:2}
+.notification-actions .btn{min-height:38px;white-space:nowrap}
+.modal-close{z-index:5}
+.form-actions{position:relative;z-index:2}
+body.dark .btn,body.dark .text-btn,body.dark .link-btn,body.dark .footer-btn{color:var(--ink)}
+body.dark .btn.primary{color:#fff}
+body.dark .notification-item,body.dark .notification-item strong,body.dark .notification-item small,body.dark .notification-item>b{color:var(--ink)}
+body.dark .notification-item small{color:var(--muted)}
+body.dark .notification-actions .btn{border-color:var(--line)}
