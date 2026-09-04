@@ -16,7 +16,8 @@ function sectionAfter(source, marker, length = 12000) {
 test('customer orders start in Ordered status and progress sequentially', () => {
   const orderSection = sectionAfter(appSource, 'function placeCustomerOrder');
   assert.match(orderSection, /status:\s*['"]Ordered['"]/);
-  assert.match(orderSection, /const orderStatuses\s*=\s*\[['"]Ordered['"],\s*['"]Paid['"],\s*['"]Packing['"],\s*['"]Shipped['"],\s*['"]Delivered['"]\]/);
+  const statusSection = sectionAfter(appSource, "const seq=['Ordered','Paid','Packing','Shipped','Delivered']");
+  assert.match(statusSection, /const seq=\[['"]Ordered['"],['"]Paid['"],['"]Packing['"],['"]Shipped['"],['"]Delivered['"]\]/);
 });
 
 test('customer order notifications target shared staff recipients', () => {
@@ -39,6 +40,6 @@ test('role permissions keep customer shopping separate from staff status updates
 
 test('staff notifications are not restricted to the customer audience', () => {
   const notificationSection = sectionAfter(appSource, 'function visibleNotifications');
-  assert.match(notificationSection, /n\.audience\s*===\s*['"]staff['"]/);
-  assert.match(notificationSection, /currentRole\s*===\s*['"]admin['"]\s*\|\|\s*currentRole\s*===\s*['"]manager['"]/);
+  assert.match(notificationSection, /n\.audience\?\.includes\(currentRole\)/);
+  assert.match(appSource, /audience:\[['"]admin['"],['"]manager['"]\]/);
 });
