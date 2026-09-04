@@ -35,3 +35,9 @@ body.dark{--bg:#17131e;--surface:#221c2b;--surface2:#2b2435;--ink:#f8f2fb;--mute
 /* Keep customers in shopping mode; no inventory controls in their workspace. */
 body.customer-mode .edit-product-link{display:none}
 @media(max-width:620px){.cart-row{grid-template-columns:52px 1fr}.cart-row img{width:52px;height:62px}.cart-row-end{grid-column:2;display:flex;align-items:center;justify-content:space-between;width:100%}.about-highlights{grid-template-columns:1fr}.product-buy-actions{display:grid;grid-template-columns:1fr}}
+
+/* Customer shopping action polish: keep primary purchase controls usable on narrow screens. */
+.product-buy-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.product-buy-actions .btn{min-width:140px;justify-content:center}
+.cart-row{align-items:center}
+@media (max-width:720px){.product-buy-actions{display:grid;grid-template-columns:1fr}.product-buy-actions .btn{width:100%}.cart-row{grid-template-columns:64px 1fr}.cart-row-end{grid-column:2;justify-content:space-between}}
