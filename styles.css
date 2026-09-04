@@ -80,3 +80,6 @@ body.dark .notification-actions .btn{border-color:var(--line)}
 .notification-item small{display:block;color:var(--muted);font-size:9px;margin-top:3px;line-height:1.35}
 .notification-back{margin-bottom:14px}
 @media(max-width:560px){.notification-actions{justify-content:stretch}.notification-actions .btn{width:100%;min-width:0}.notification-item{grid-template-columns:auto 1fr}.notification-item>b:last-child{display:none}}
+
+/* Veloura brand refresh */
+.veloura-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,var(--accent),var(--gold));display:grid!important;place-items:center;box-shadow:0 5px 14px rgba(0,0,0,.12);overflow:hidden}.veloura-mark span{font-family:Georgia,serif;font-size:19px;font-weight:700;color:#fff;line-height:1}.brand>span:last-child{letter-spacing:.01em}.login-brand .veloura-mark{width:40px;height:40px}.login-brand>span:last-child{font-size:20px;font-weight:800}
