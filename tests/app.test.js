@@ -20,25 +20,26 @@ test('customer orders start in Ordered status and progress sequentially', () => 
   assert.match(statusSection, /const seq=\[['"]Ordered['"],['"]Paid['"],['"]Packing['"],['"]Shipped['"],['"]Delivered['"]\]/);
 });
 
-test('customer order notifications target shared staff recipients', () => {
+test('customer order notifications target both Administrator and Store Manager', () => {
   const orderSection = sectionAfter(appSource, 'function placeCustomerOrder');
   assert.match(orderSection, /audience:\[['"]admin['"],['"]manager['"]\]/);
+  assert.match(orderSection, /to:'Administrator, Store Manager'/);
 });
 
 test('notification read state is separate from order delivery state', () => {
-  assert.match(appSource, /Read status:\s*\$\{isNotificationRead\(n\)\?['"]Read['"]:['"]Unread['"]\}/);
+  assert.match(appSource, /Read status:<\/b>\s*\$\{isNotificationRead\(n\)\?['"]Read['"]:['"]Unread['"]\}/);
   assert.doesNotMatch(appSource, /<b>Delivery:<\/b>\s*\$\{isNotificationRead\(n\)\?/);
 });
 
 test('role permissions keep customer shopping separate from staff status updates', () => {
-  const rolesSection = sectionAfter(appSource, 'const roles=', 3500);
-  assert.match(rolesSection, /admin:[\s\S]*permissions:\[[^\]]*orderStatus/);
-  assert.match(rolesSection, /manager:[\s\S]*permissions:\[[^\]]*orderStatus/);
+  const rolesSection = sectionAfter(appSource, 'const roles={', 1800);
+  assert.match(rolesSection, /admin:[\s\S]*permissions:\[['"]orderStatus['"],/);
+  assert.match(rolesSection, /manager:[\s\S]*permissions:\[['"]orderStatus['"],/);
   assert.match(rolesSection, /customer:[\s\S]*permissions:\[['"]shop['"]\]/);
 });
 
-test('staff notifications are not restricted to the customer audience', () => {
+test('staff notifications are visible to the active staff role', () => {
   const notificationSection = sectionAfter(appSource, 'function visibleNotifications');
-  assert.match(notificationSection, /n\.audience\?\.includes\(currentRole\)/);
+  assert.match(notificationSection, /n\.audience\.includes\(currentRole\)/);
   assert.match(appSource, /audience:\[['"]admin['"],['"]manager['"]\]/);
 });
