@@ -194,7 +194,7 @@ function openSimpleAction(action){
  if(action==='theme')return toggleTheme();
 }
 function downloadCSV(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);toast(`${name} exported`)}
-function updateNotificationBadge(){const n=notifications.filter(x=>!x.read).length;$('#notification-badge').textContent=n;$('#notification-badge').classList.toggle('hidden',n===0)}
+function updateNotificationBadge(){const n=unreadCount();$('#notification-badge').textContent=n;$('#notification-badge').classList.toggle('hidden',n===0)}
 function toggleTheme(){dark=!dark;document.body.classList.toggle('dark',dark);localStorage.setItem('lumamerceTheme',dark?'dark':'light');$('#theme').textContent=dark?'☀':'☾';toast(dark?'Dark theme enabled':'Light theme enabled')}
 document.addEventListener('click',ev=>{
  const buy=ev.target.closest('[data-modal-add-cart],[data-buy-now]');
@@ -226,9 +226,9 @@ document.addEventListener('click',e=>{
  const st=e.target.closest('[data-status]');if(st){if(!can('orderStatus')){toast('Your role has read-only order access');return}const o=orders.find(x=>x.id===st.dataset.status);if(o){const seq=['Paid','Packing','Shipped','Delivered'];o.status=seq[(seq.indexOf(o.status)+1)%seq.length];notifications.unshift({id:Date.now(),type:'Order',title:`${o.id} status changed`,from:roles[currentRole].name,to:'Administrator, Store Manager',audience:['admin','manager'],detail:`${o.customer} · ${o.status}`,received:'Just now',read:false,readBy:{}});updateNotificationBadge();renderOrders();toast(`${o.id} moved to ${o.status}`)}return}
  const ac=e.target.closest('[data-add-cart]');if(ac){addToCart(ac.dataset.addCart,1);return}
  const wl=e.target.closest('[data-wishlist]');if(wl){const id=wl.dataset.wishlist;wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];localStorage.setItem('lumamerceWishlist',JSON.stringify(wishlist));if(active==='Products'||active==='Wishlist')renderProducts();if(active==='Wishlist')renderWishlist();toast(wishlist.includes(id)?'Saved to wishlist':'Removed from wishlist');return}
- const cm=e.target.closest('[data-customer]');if(cm){const c=customers.find(x=>x.name===cm.dataset.customer);if(c)openModal(c.name,`${c.segment} customer profile`,`<div class="quick-grid"><div class="quick-card"><strong>${c.orders}</strong><small>Orders</small></div><div class="quick-card"><strong>${money(c.value)}</strong><small>Lifetime value</small></div><div class="quick-card"><strong>${c.email}</strong><small>Email</small></div></div>`,'Close','profile')}return
- const mar=e.target.closest('[data-mark-all-read]');if(mar){visibleNotifications().forEach(n=>markNotificationRead(n));updateNotificationBadge();openNotifications();toast('All assigned notifications are now read');return}
- const ni=e.target.closest('[data-notification]');if(ni){const n=notifications.find(x=>x.id===Number(ni.dataset.notification));if(n){markNotificationRead(n);updateNotificationBadge();openNotifications();toast('Notification marked as read')}return}
+ const cm=e.target.closest('[data-customer]');if(cm){const c=customers.find(x=>x.name===cm.dataset.customer);if(c)openModal(c.name,`${c.segment} customer profile`,`<div class="quick-grid"><div class="quick-card"><strong>${c.orders}</strong><small>Orders</small></div><div class="quick-card"><strong>${money(c.value)}</strong><small>Lifetime value</small></div><div class="quick-card"><strong>${c.email}</strong><small>Email</small></div></div>`,'Close','profile');return}
+ const mar=e.target.closest('[data-mark-all-read]');if(mar){e.preventDefault();e.stopPropagation();const list=visibleNotifications();list.forEach(n=>markNotificationRead(n));updateNotificationBadge();openNotifications();toast(list.length?'All assigned notifications are now read':'No notifications to update');return}
+ const ni=e.target.closest('[data-notification]');if(ni){e.preventDefault();e.stopPropagation();const n=notifications.find(x=>String(x.id)===String(ni.dataset.notification));if(n){markNotificationRead(n);updateNotificationBadge();const detail=`<div class="notification-preview"><div class="notification-preview-header"><span class="notification-icon">${n.type[0]}</span><div><strong>${n.title}</strong><small>${isNotificationRead(n)?'Read':'Unread'} · ${n.received}</small></div></div><div class="notification-preview-grid"><div><span>From</span><strong>${n.from}</strong></div><div><span>To</span><strong>${n.to}</strong></div><div><span>Type</span><strong>${n.type}</strong></div><div><span>Delivery</span><strong>${isNotificationRead(n)?'Delivered · Read':'Delivered · Unread'}</strong></div></div><div class="notification-preview-detail"><span>Details</span><p>${n.detail}</p></div></div>`;openModal(n.title,'Notification preview',detail,'Close','notification-preview');toast('Notification opened');}return}
  const pt=e.target.closest('[data-profile-tab]');if(pt){e.preventDefault();e.stopPropagation();openProfileSettings(pt.dataset.profileTab);return}
  if(e.target.closest('[data-profile-signout]')){e.preventDefault();e.stopPropagation();closeModal();showLogin();return}
  if(e.target.closest('[data-setting-theme]')){e.preventDefault();e.stopPropagation();toggleTheme();openProfileSettings('settings');return}
@@ -240,19 +240,6 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-modal-close]')||e.target.closest('#modal-close'))return closeModal();
  if(e.target.closest('#logout')){e.preventDefault();showLogin();return}if(e.target.closest('#theme')){e.preventDefault();toggleTheme();return}if(e.target.closest('#orders-shortcut')){e.preventDefault();go('Orders');return}if(e.target.closest('#cart-shortcut')){e.preventDefault();openCart();return}if(e.target.closest('#notifications')){e.preventDefault();openNotifications();return}if(e.target.closest('#account')){e.preventDefault();openProfileSettings('profile');return}
 });
-document.addEventListener('click',ev=>{
- const el=ev.target.closest('#notifications,#orders-shortcut,#cart-shortcut,#theme,#account,#logout');
- if(!el)return;
- ev.preventDefault();ev.stopPropagation();
- if(el.id==='notifications')openNotifications();
- else if(el.id==='orders-shortcut')go('Orders');
- else if(el.id==='cart-shortcut')openCart();
- else if(el.id==='theme')toggleTheme();
- else if(el.id==='account')openProfileSettings('profile');
- else if(el.id==='logout')showLogin();
-},{capture:true});
-['modal-close'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('click',ev=>{ev.preventDefault();ev.stopImmediatePropagation();closeModal()},{capture:true})});
-document.addEventListener('click',ev=>{const c=ev.target.closest('[data-modal-close]');if(c){ev.preventDefault();ev.stopImmediatePropagation();closeModal();return}if(ev.target.id==='modal'){closeModal();return}},true);
 function fillLoginForRole(){const r=roles[$('#login-role').value];$('#login-email').value=r.email;$('#login-password').value=r.password;$('#login-error').textContent=''}
 $('#login-role').addEventListener('change',fillLoginForRole);
 $('#login-form').addEventListener('submit',e=>{e.preventDefault();const key=$('#login-role').value,r=roles[key];if(!r){$('#login-error').textContent='Please choose a valid workspace.';return}const email=$('#login-email').value.trim().toLowerCase(),password=$('#login-password').value.trim();if(email!==r.email.toLowerCase()||password!==r.password){$('#login-error').textContent='Email or password is incorrect.';return}currentRole=key;sessionStorage.setItem('lumamerceRole',key);showApp()});
@@ -268,7 +255,7 @@ $('#modal-form').addEventListener('submit',e=>{e.preventDefault();const f=e.curr
  if(mode==='segment'){const v=$('#segment-filter').value;closeModal();renderCustomers(v==='All'?customers:customers.filter(c=>c.segment===v));return}
  if(mode==='new-customer'){if(!can('customerWrite')){closeModal();return}const name=$('#c-name').value.trim(),email=$('#c-email').value.trim();if(!name||!email)return;customers.unshift({name,email,orders:0,value:0,segment:'New'});closeModal();renderCustomers();toast('Customer added');return}
  if(mode==='checkout'){placeCustomerOrder();return}
- if(mode==='notifications'){visibleNotifications().forEach(n=>markNotificationRead(n));updateNotificationBadge();closeModal();toast('Notifications marked as read');return}
+ if(mode==='notifications'||mode==='notification-preview'){closeModal();return}
  closeModal();
 });
 $('#search').addEventListener('input',e=>{if(active!=='Products')return;const q=e.target.value.toLowerCase().trim();renderProducts(q?products.filter(p=>`${p.name} ${p.id} ${p.category}`.toLowerCase().includes(q)):products)});
