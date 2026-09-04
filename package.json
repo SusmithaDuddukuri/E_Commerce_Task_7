@@ -7,8 +7,8 @@
     "dev": "node server.js",
     "start": "node server.js",
     "check": "node --check app.js && node --check server.js",
-    "test": "node --test tests",
-    "coverage": "node --test --experimental-test-coverage tests"
+    "test": "node --test tests/app.test.js",
+    "coverage": "node --test --experimental-test-coverage tests/app.test.js"
   },
   "license": "UNLICENSED"
 }
